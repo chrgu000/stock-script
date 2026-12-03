@@ -22,6 +22,6 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python -m pytest tests      # 单元测试
 ```
 
-结果打印到控制台，并导出 `output/candidates_YYYYMMDD_HHMM.csv`。
+结果打印到控制台，并导出 `output/candidates_YYYYMMDD_HHMM.csv`；加 `--no-csv` 则只打印不导出。
 
 > 仅为行情筛选结果，不构成投资建议；免费数据源有延迟，请人工复核。

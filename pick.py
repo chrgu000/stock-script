@@ -39,6 +39,7 @@ def main() -> int:
     ap.add_argument("--workers", type=int, default=4, help="并发拉取线程数，默认 4（过大易被限流）")
     ap.add_argument("--asof", help="HH:MM，只使用该时刻前已收盘的 10 分钟K（调试用）")
     ap.add_argument("--force", action="store_true", help="跳过交易日与运行时间检查")
+    ap.add_argument("--no-csv", action="store_true", help="不导出 CSV，只打印到控制台")
     ap.add_argument("--out-dir", default="output", help="CSV 输出目录，默认 output/")
     ap.add_argument("-v", "--verbose", action="store_true")
     a = ap.parse_args()
@@ -85,6 +86,7 @@ def main() -> int:
         print("  无符合条件的候选")
     else:
         print(rep.candidates.to_string(index=False))
+    if not rep.candidates.empty and not a.no_csv:
         out = Path(a.out_dir)
         out.mkdir(parents=True, exist_ok=True)
         f = out / f"candidates_{asof:%Y%m%d_%H%M}.csv"
